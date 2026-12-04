@@ -1,0 +1,59 @@
+#
+# This is a Shiny web application. You can run the application by clicking
+# the 'Run App' button above.
+
+# Load packages ----------------------------------------------------------------
+
+library(shiny)
+library(dplyr)
+
+# Load data --------------------------------------------------------------------
+
+load("verbs.RData") #update
+all_verbs <- sort(unique(movies$studio))
+
+# Define UI for application that draws a histogram
+ui <- fluidPage(
+
+    # Application title
+    titlePanel("Pratique des verbes en malagasy!"),
+    br(), # Adds a line break space
+    HTML(paste0("Le verb c'est ", nrow(movies))),
+
+    # Sidebar with a multiple choice buttons
+    sidebarLayout(
+        sidebarPanel(
+            radioButtons(inputId = "selected_answer",
+                        label = "Ta réponse:",
+                        choices =  1,
+                        selected = 50,
+                        inline = 30)
+        ),
+
+        # Show good answeer
+        mainPanel(
+           textOutput(outputId = "good_answer",
+                      container = x,
+                      inline = c )
+        )
+    )
+)
+
+
+
+
+# Define server ----------------------------------------------------------------
+server <- function(input, output, session) {
+    
+    # Create data table
+    output$good_answer <- renderText({
+        req(input$selected_answer),
+    if(input$selected_answer == "repons5498"){ 
+        paste0( "BRAVO! La réponse correcte est = ", r), file) 
+        }else 
+    paste0( "OOPS! La réponse correcte est = ", r)
+    })
+}
+
+# Create the Shiny app object --------------------------------------------------
+shinyApp(ui = ui, server = server)
