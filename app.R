@@ -69,8 +69,10 @@ i18n <- list(
   correct      = c(Français = "✅ Correct !", English = "✅ Correct!"),
   incorrect    = c(Français = "❌ Incorrect !", English = "❌ Incorrect!"),
   base_verb    = c(Français = "Verbe de base :", English = "Base verb:"),
-  q_translate  = c(Français = "Que signifie cette forme (%s) en français ?",
-                   English  = "What does this form (%s) mean in English?"),
+  q_translate = c(
+    Français = "Ce verbe est à la forme (%s). Quel est le sens du verbe de base ?",
+    English = "This verb is in the (%s) form. What is the meaning of the base verb?"
+  ),
   q_choose_verb = c(Français = "Choisis le verbe malgache", English = "Choose the Malagasy verb"),
   q_choose_form = c(Français = "Choisis la bonne forme :", English = "Choose the correct form:"),
   intro_title = c(Français = "Bienvenue sur MadVerbs !", English = "Welcome to MadVerbs!"),
@@ -145,16 +147,21 @@ ui <- fluidPage(
     br(),
   
     # Sidebar with a multiple choice buttons
-    sidebarLayout(
-      sidebarPanel(
-        selectInput(
-          "lang", "Langue / Language:",
-          choices  = c("Français slvp" = "Français", "English pls" = "English"),
-          selected = "Français"
-        ),
-        uiOutput("sidebar_ui")
-      ),
-      mainPanel(uiOutput("game_area"))
+    fluidRow(
+      # Juego / bienvenida: primero en celular, a la derecha en computador
+      div(class = "col-12 col-md-8 order-1 order-md-2",
+          uiOutput("game_area")),
+      
+      # Opciones: segundo en celular, a la izquierda en computador
+      div(id = "sidebar_wrap", class = "col-12 col-md-4 order-2 order-md-1",
+          wellPanel(
+            selectInput(
+              "lang", "Langue / Language:",
+              choices  = c("Français slvp" = "Français", "English pls" = "English"),
+              selected = "Français"
+            ),
+            uiOutput("sidebar_ui")
+          ))
     ),
     
     uiOutput("app_footer")
